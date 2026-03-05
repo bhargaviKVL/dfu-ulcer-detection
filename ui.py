@@ -30,7 +30,7 @@ DEVICE  = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 # ─────────────────────────────────────────────
 # PAGE CONFIG
 # ─────────────────────────────────────────────
-st.set_page_config(page_title="DFU Detect", page_icon="🦶", layout="wide")
+st.set_page_config(page_title="DFU Detect", layout="wide")
 
 st.markdown("""
 <style>
@@ -153,7 +153,7 @@ def severity_color(text):
 # ─────────────────────────────────────────────
 # MAIN UI
 # ─────────────────────────────────────────────
-st.markdown("# 🦶 DFU**detect**")
+st.markdown("# DFU**detect**")
 st.caption("Diabetic Foot Ulcer · AI-Assisted Assessment")
 st.markdown("---")
 
@@ -196,13 +196,13 @@ if uploaded:
     st.markdown("---")
     st.markdown("<div class='section-title'>AI Clinical Analysis · Powered by Groq / Llama 3.3</div>", unsafe_allow_html=True)
 
-    if st.button("🧠 Generate Severity Report"):
+    if st.button("Generate Severity Report"):
         with st.spinner("Analyzing with Llama 3.3…"):
             try:
                 report = get_severity_report(pred, conf)
                 st.session_state["report"] = report
             except Exception as e:
-                st.error(f"⚠️ {e}")
+                st.error(f"{e}")
 
     report = st.session_state.get("report")
     if report:
